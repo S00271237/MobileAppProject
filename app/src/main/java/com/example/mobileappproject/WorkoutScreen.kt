@@ -89,6 +89,12 @@ fun WorkoutApp(
                     onBeginWorkoutClicked = { navController.navigate(WorkoutScreen.ActiveWorkout.name) }
                 )
             }
+            composable(route = WorkoutScreen.PlanList.name) {
+                PlanListScreen(
+                    plans = samplePlans,
+                    onPlanClicked = {}
+                )
+            }
 
         }
 

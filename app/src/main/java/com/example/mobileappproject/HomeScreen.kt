@@ -30,15 +30,9 @@ fun HomeScreen(
 ) {
     Column(
         modifier = modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            stringResource(R.string.home_title),
-            style = MaterialTheme.typography.headlineMedium
-        )
-        Spacer(
-            modifier = Modifier.padding(16.dp)
-        )
         Button(
             onClick = onSeePlansClicked
         ) {
