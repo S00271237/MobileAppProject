@@ -19,14 +19,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
         MobileAppProjectTheme {
-            Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                HomeScreen(
-                    onSeePlansClicked = {},
-                    onEditPlanClicked = {},
-                    onBeginWorkoutClicked = {},
-                    modifier = Modifier.padding(innerPadding)
-                )
-            }
+            WorkoutApp()
             }
         }
     }
