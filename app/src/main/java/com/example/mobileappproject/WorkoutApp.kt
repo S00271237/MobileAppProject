@@ -97,7 +97,8 @@ fun WorkoutApp(
                 PlanListScreen(
                     plans = plans,
                     onPlanClicked = {},
-                    onAddClicked = {navController.navigate(WorkoutScreen.EditPlan.name)}
+                    onAddClicked = {navController.navigate(WorkoutScreen.EditPlan.name)},
+                    onDeleteClicked = {plan -> planViewModel.deletePlan(plan)}
                 )
             }
             composable(route = WorkoutScreen.EditPlan.name) {
