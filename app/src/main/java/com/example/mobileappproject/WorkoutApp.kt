@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -61,7 +62,8 @@ fun WorkoutAppBar(
 
 @Composable
 fun WorkoutApp(
-    navController: NavHostController = rememberNavController()
+    navController: NavHostController = rememberNavController(),
+    planViewModel: PlanViewModel
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
 
@@ -91,8 +93,9 @@ fun WorkoutApp(
                 )
             }
             composable(route = WorkoutScreen.PlanList.name) {
+                val plans by planViewModel.plans.collectAsStateWithLifecycle()
                 PlanListScreen(
-                    plans = emptyList(),
+                    plans = plans,
                     onPlanClicked = {}
                 )
             }

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Card
@@ -14,7 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
 import androidx.compose.foundation.lazy.items
-import androidx.compose.ui.text.Placeholder
+import androidx.compose.material3.MaterialTheme
 
 
 @Composable
@@ -45,13 +46,14 @@ fun PlanCard(
 ) {
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxSize()
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(
-            modifier = modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp)
         ) {
             Text(
-                text = plan.name
+                text = plan.name,
+                style = MaterialTheme.typography.titleMedium
             )
         }
     }
@@ -76,6 +78,7 @@ fun PlanListScreenPreview() {
 fun PlaceholderScreen(placeholder: String)
 {
     Text(
-        text = placeholder
+        text = placeholder,
+        style = MaterialTheme.typography.titleMedium
     )
 }
