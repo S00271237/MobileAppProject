@@ -1,7 +1,6 @@
 package com.example.mobileappproject
 
 import androidx.annotation.StringRes
-import androidx.collection.OrderedScatterSet
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -18,10 +17,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 
 
 enum class WorkoutScreen(@StringRes val title: Int) {
@@ -29,6 +28,8 @@ enum class WorkoutScreen(@StringRes val title: Int) {
     PlanList(title = R.string.plan_list),
     EditPlan(title = R.string.edit_workout_plan),
     ActiveWorkout(title = R.string.begin_workout),
+    Camera(title = R.string.camera),
+    Setting(title = R.string.settings)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,7 +42,7 @@ fun WorkoutAppBar(
 ) {
     TopAppBar(
         title = { Text(stringResource(currentScreen.title)) },
-        colors = TopAppBarDefaults.mediumTopAppBarColors(
+        colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer
         ),
         modifier = modifier,
@@ -95,9 +96,9 @@ fun WorkoutApp(
                     onPlanClicked = {}
                 )
             }
-
+            composable(route = WorkoutScreen.EditPlan.name) {
+                PlaceholderScreen("Edit Plan")
+            }
         }
-
     }
-
 }

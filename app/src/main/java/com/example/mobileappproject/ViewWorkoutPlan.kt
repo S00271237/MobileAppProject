@@ -14,18 +14,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
 import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.text.Placeholder
 
-data class WorkoutPlan(
-    val id: Int,
-    val name: String,
-    val exerciseCount: Int
-)
-
-val samplePlans = listOf(
-    WorkoutPlan(1, "Push Day", 5),
-    WorkoutPlan(2, "Pull Day", 4),
-    WorkoutPlan(3, "Leg Day", 5),
-)
 
 @Composable
 fun PlanListScreen(
@@ -55,16 +45,13 @@ fun PlanCard(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize()
     ) {
         Column(
             modifier = modifier.padding(16.dp)
         ) {
             Text(
                 text = plan.name
-            )
-            Text(
-                text = "${plan.exerciseCount} exercises"
             )
         }
     }
@@ -76,4 +63,12 @@ fun PlanListScreenPreview() {
     MobileAppProjectTheme {
         PlanListScreen(plans = samplePlans, onPlanClicked = {})
     }
+}
+
+@Composable
+fun PlaceholderScreen(placeholder: String)
+{
+    Text(
+        text = placeholder
+    )
 }
