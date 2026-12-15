@@ -19,7 +19,6 @@ interface WorkoutPlanDao {
     suspend fun insert(plan: WorkoutPlan)
 
     @Query("SELECT * FROM workout_plans ORDER BY name ASC")
-    //suspend fun getAllNotes() : List<Note>
 
     fun getAllPlans(): Flow<List<WorkoutPlan>>
 

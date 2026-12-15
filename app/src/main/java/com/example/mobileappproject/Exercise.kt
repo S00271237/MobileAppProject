@@ -5,7 +5,7 @@ import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
 
 @Entity(
-    tableName = "exersises",
+    tableName = "exercises",
     foreignKeys = [
         ForeignKey(
             entity = WorkoutPlan::class,
@@ -15,12 +15,13 @@ import androidx.room.ForeignKey
         )
     ],
 )
-data class Exersise(
+data class Exercise(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
     val planId: Int,
     val name: String,
     val sets: Int,
+    val reps: Int,
     val description: String = "",
 )
 
