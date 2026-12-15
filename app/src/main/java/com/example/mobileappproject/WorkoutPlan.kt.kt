@@ -1,4 +1,5 @@
-package com.example.codealongweek10
+package com.example.mobileappproject
+
 
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.room.Entity

@@ -61,7 +61,14 @@ fun PlanCard(
 @Composable
 fun PlanListScreenPreview() {
     MobileAppProjectTheme {
-        PlanListScreen(plans = samplePlans, onPlanClicked = {})
+        PlanListScreen(
+            plans = listOf(
+                WorkoutPlan(id = 1, name = "Push Day"),
+                WorkoutPlan(id = 2, name = "Pull Day"),
+                WorkoutPlan(id = 3, name = "Leg Day")
+            ),
+            onPlanClicked = {}
+        )
     }
 }
 

@@ -3,9 +3,9 @@ package com.example.mobileappproject
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.codealongweek10.WorkoutDatabase
-import com.example.codealongweek10.WorkoutPlan
-import com.example.codealongweek10.WorkoutPlanDao
+import com.example.mobileappproject.WorkoutDatabase
+import com.example.mobileappproject.WorkoutPlan
+import com.example.mobileappproject.WorkoutPlanDao
 
 import kotlinx.coroutines.launch
 

@@ -92,7 +92,7 @@ fun WorkoutApp(
             }
             composable(route = WorkoutScreen.PlanList.name) {
                 PlanListScreen(
-                    plans = samplePlans,
+                    plans = emptyList(),
                     onPlanClicked = {}
                 )
             }

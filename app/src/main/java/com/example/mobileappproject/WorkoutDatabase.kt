@@ -1,4 +1,4 @@
-package com.example.codealongweek10
+package com.example.mobileappproject
 
 import android.content.Context
 import androidx.room.Database
