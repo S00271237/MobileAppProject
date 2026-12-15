@@ -1,7 +1,6 @@
 package com.example.mobileappproject
 
 
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
