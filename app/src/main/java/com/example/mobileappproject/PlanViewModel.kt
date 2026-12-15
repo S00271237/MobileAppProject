@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.mobileappproject.WorkoutDatabase
 import com.example.mobileappproject.WorkoutPlan
 import com.example.mobileappproject.WorkoutPlanDao
+import kotlinx.coroutines.flow.Flow
 
 import kotlinx.coroutines.launch
 
@@ -79,5 +80,7 @@ class PlanViewModel(
             planDao.delete(plan)
         }
     }
+
+    fun getPlan(id: Int): Flow<WorkoutPlan?> = planDao.getPlanById(id)
 
 }

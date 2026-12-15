@@ -22,6 +22,10 @@ interface WorkoutPlanDao {
 
     fun getAllPlans(): Flow<List<WorkoutPlan>>
 
+    @Query("SELECT * FROM workout_plans WHERE id = :id")
+
+    fun getPlanById(id: Int): Flow<WorkoutPlan?>
+
     @Update
     suspend fun update(plan: WorkoutPlan)
 

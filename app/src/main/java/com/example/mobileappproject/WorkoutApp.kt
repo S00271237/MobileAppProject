@@ -14,14 +14,17 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 
 
 enum class WorkoutScreen(@StringRes val title: Int) {
@@ -32,6 +35,7 @@ enum class WorkoutScreen(@StringRes val title: Int) {
     Camera(title = R.string.camera),
     Setting(title = R.string.settings)
 }
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,7 +72,7 @@ fun WorkoutApp(
     val backStackEntry by navController.currentBackStackEntryAsState()
 
     val currentScreen = WorkoutScreen.valueOf(
-        backStackEntry?.destination?.route ?: WorkoutScreen.Home.name
+        backStackEntry?.destination?.route?.substringBefore("?") ?: WorkoutScreen.Home.name
     )
     Scaffold(
         topBar ={
@@ -96,20 +100,36 @@ fun WorkoutApp(
                 val plans by planViewModel.plans.collectAsStateWithLifecycle()
                 PlanListScreen(
                     plans = plans,
-                    onPlanClicked = {},
+                    onPlanClicked = {id -> navController.navigate("${WorkoutScreen.EditPlan.name}?planId=$id")},
                     onAddClicked = {navController.navigate(WorkoutScreen.EditPlan.name)},
                     onDeleteClicked = {plan -> planViewModel.deletePlan(plan)}
                 )
             }
-            composable(route = WorkoutScreen.EditPlan.name) {
+            composable(route = "${WorkoutScreen.EditPlan.name}?planId={planId}",
+                arguments = listOf(navArgument("planId")    {
+                    type = NavType.IntType
+                    defaultValue = -1
+                })
+            ) { backStackEntry ->
+                val planId = backStackEntry.arguments?.getInt("planId") ?: -1
+
+                val plan by remember(planId) { planViewModel.getPlan(planId) }
+                    .collectAsStateWithLifecycle(initialValue = null)
                 EditPlanScreen(
+                    initialName = plan?.name ?: "",
                     onSave = { name ->
-                        planViewModel.addPlan(name)
+                        val currentPlan = plan
+                        if (currentPlan == null) {
+                            planViewModel.addPlan(name)
+                        } else {
+                            planViewModel.updatePlan(currentPlan.copy(name = name))
+                        }
                         navController.navigateUp()
                     },
                     onCancel = {
                         navController.navigateUp()
                     }
+
                 )
             }
         }
