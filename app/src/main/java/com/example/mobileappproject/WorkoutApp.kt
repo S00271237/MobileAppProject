@@ -96,7 +96,8 @@ fun WorkoutApp(
                 val plans by planViewModel.plans.collectAsStateWithLifecycle()
                 PlanListScreen(
                     plans = plans,
-                    onPlanClicked = {}
+                    onPlanClicked = {},
+                    onAddClicked = {navController.navigate(WorkoutScreen.EditPlan.name)}
                 )
             }
             composable(route = WorkoutScreen.EditPlan.name) {

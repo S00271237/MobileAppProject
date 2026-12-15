@@ -38,7 +38,7 @@ fun EditPlanScreen(
             onValueChange = {name = it},
             label = { Text("Plan name") },
             singleLine = true,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxWidth()
         )
         Row(
             modifier = Modifier.fillMaxWidth(),

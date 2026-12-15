@@ -15,25 +15,46 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.keepScreenOn
+import androidx.compose.ui.res.stringResource
 
 
 @Composable
 fun PlanListScreen(
     plans: List<WorkoutPlan>,
     onPlanClicked: (Int) -> Unit,
+    onAddClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(plans, key = {it.id}) { plan ->
-            PlanCard(
-                plan = plan,
-                onClick = { onPlanClicked(plan.id) }
-            )
+    Scaffold(
+        modifier = modifier,
+        floatingActionButton = {
+            FloatingActionButton(onClick = onAddClicked) {
+                Icon(
+                    imageVector = Icons.Filled.Add,
+                    contentDescription = stringResource(R.string.add_plan)   // add this string
+                )
+            }
+        }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .padding(innerPadding),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(plans, key = { it.id }) { plan ->
+                PlanCard(
+                    plan = plan,
+                    onClick = { onPlanClicked(plan.id) }
+                )
+            }
         }
     }
 }
@@ -69,7 +90,8 @@ fun PlanListScreenPreview() {
                 WorkoutPlan(id = 2, name = "Pull Day"),
                 WorkoutPlan(id = 3, name = "Leg Day")
             ),
-            onPlanClicked = {}
+            onPlanClicked = {},
+            onAddClicked = {}
         )
     }
 }
