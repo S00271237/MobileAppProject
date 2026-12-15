@@ -8,14 +8,21 @@ import androidx.room.RoomDatabase
 // ROOM DATABASE CLASS
 
 @Database (
-    entities = [WorkoutPlan::class],
-    version = 1,
+    entities = [
+        WorkoutPlan::class,
+        Exercise::class,
+        WorkoutSession::class,
+        ProgressPhoto::class],
+    version = 2,
     exportSchema = false
 )
 
 abstract class WorkoutDatabase : RoomDatabase() {
 
     abstract fun workoutPlanDao(): WorkoutPlanDao
+    abstract fun exerciseDao(): ExerciseDao
+    abstract fun workoutSessionDao(): WorkoutSessionDao
+    abstract fun progressPhotoDao(): ProgressPhotoDao
 
     //New Database Instance
 

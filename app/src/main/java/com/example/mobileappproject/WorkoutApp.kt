@@ -100,7 +100,15 @@ fun WorkoutApp(
                 )
             }
             composable(route = WorkoutScreen.EditPlan.name) {
-                PlaceholderScreen("Edit Plan")
+                EditPlanScreen(
+                    onSave = { name ->
+                        planViewModel.addPlan(name)
+                        navController.navigateUp()
+                    },
+                    onCancel = {
+                        navController.navigateUp()
+                    }
+                )
             }
         }
     }
