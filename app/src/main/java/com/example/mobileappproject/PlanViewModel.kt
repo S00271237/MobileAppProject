@@ -23,6 +23,8 @@ class PlanViewModel(
     private val database = WorkoutDatabase.getDatabase(application)
     private val planDao = database.workoutPlanDao()
 
+    private val exerciseDao = database.exerciseDao()
+
 // Step 2: Create stateFlow
     val plans: StateFlow<List<WorkoutPlan>> =
     planDao.getAllPlans().stateIn(
@@ -57,7 +59,6 @@ class PlanViewModel(
         //Remove spaces from the edited text
         val cleanText = plan.name.trim()
 
-        //Dont allow empty notes
         if (cleanText.isEmpty()) return
 
         //Start a coroutinne associated with the viewModel
@@ -82,5 +83,34 @@ class PlanViewModel(
     }
 
     fun getPlan(id: Int): Flow<WorkoutPlan?> = planDao.getPlanById(id)
+
+    fun getExercises(planId: Int): Flow<List<Exercise>> =
+        exerciseDao.getExerciseForPlan(planId)
+
+    fun addExercise(planId: Int, name: String, sets: Int, reps: Int, description: String) {
+        val cleanText = name.trim()
+
+        if (cleanText.isEmpty()) return
+
+        if (sets < 1 || reps < 1) return
+
+        val newExercise = Exercise(
+            planId = planId,
+            name = cleanText,
+            sets = sets,
+            reps = reps,
+            description = description.trim()
+        )
+
+        viewModelScope.launch {
+            exerciseDao.insert(newExercise)
+        }
+    }
+
+    fun deleteExercise(exercise: Exercise){
+        viewModelScope.launch {
+            exerciseDao.delete(exercise)
+        }
+    }
 
 }

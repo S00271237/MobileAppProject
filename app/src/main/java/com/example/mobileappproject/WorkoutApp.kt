@@ -115,6 +115,8 @@ fun WorkoutApp(
 
                 val plan by remember(planId) { planViewModel.getPlan(planId) }
                     .collectAsStateWithLifecycle(initialValue = null)
+                val exercises by remember(planId) { planViewModel.getExercises(planId) }
+                    .collectAsStateWithLifecycle(initialValue = emptyList())
                 EditPlanScreen(
                     initialName = plan?.name ?: "",
                     onSave = { name ->
@@ -128,7 +130,11 @@ fun WorkoutApp(
                     },
                     onCancel = {
                         navController.navigateUp()
-                    }
+                    },
+
+                    exercises = exercises,
+                    isExistingPlan = planId != -1,
+                    onDeleteExercise = { exercise -> planViewModel.deleteExercise(exercise) },
 
                 )
             }

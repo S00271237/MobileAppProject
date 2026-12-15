@@ -12,4 +12,13 @@
     <string name="save">Save</string>
     <string name="add_plan">Add Plan</string>
     <string name="delete_plan">Delete Plan</string>
+    <string name="save_plan_first">Save the plan first to add exercises</string>
+    <string name="exercises">Exercises</string>
+    <string name="delete_exercise">Delete Exercise</string>
+    <string name="add_exercise">Add exercise</string>
+    <string name="exercise_name">Exercise name</string>
+    <string name="sets">Sets</string>
+    <string name="reps">Reps</string>
+    <string name="notes_optional">Notes (optional)</string>
+    <string name="add">Add</string>
 </resources>
