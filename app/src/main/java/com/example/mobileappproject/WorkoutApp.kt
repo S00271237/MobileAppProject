@@ -13,11 +13,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -72,8 +74,7 @@ fun WorkoutApp(
     val backStackEntry by navController.currentBackStackEntryAsState()
 
     val currentScreen = WorkoutScreen.valueOf(
-        backStackEntry?.destination?.route?.substringBefore("?") ?: WorkoutScreen.Home.name
-    )
+        backStackEntry?.destination?.route?.substringBefore("?")?.substringBefore("/") ?: WorkoutScreen.Home.name    )
     Scaffold(
         topBar ={
             WorkoutAppBar(
@@ -93,8 +94,7 @@ fun WorkoutApp(
                 HomeScreen(
                     onSeePlansClicked = { navController.navigate(WorkoutScreen.PlanList.name) },
                     onEditPlanClicked = { navController.navigate(WorkoutScreen.EditPlan.name) },
-                    onBeginWorkoutClicked = { navController.navigate(WorkoutScreen.ActiveWorkout.name) }
-                )
+                    onBeginWorkoutClicked = { navController.navigate(WorkoutScreen.PlanList.name) }                )
             }
             composable(route = WorkoutScreen.PlanList.name) {
                 val plans by planViewModel.plans.collectAsStateWithLifecycle()
@@ -102,7 +102,9 @@ fun WorkoutApp(
                     plans = plans,
                     onPlanClicked = {id -> navController.navigate("${WorkoutScreen.EditPlan.name}?planId=$id")},
                     onAddClicked = {navController.navigate(WorkoutScreen.EditPlan.name)},
-                    onDeleteClicked = {plan -> planViewModel.deletePlan(plan)}
+                    onDeleteClicked = {plan -> planViewModel.deletePlan(plan)},
+                    onStartClicked = { id -> navController.navigate("${WorkoutScreen.ActiveWorkout.name}/$id") }   // ← add
+
                 )
             }
             composable(route = "${WorkoutScreen.EditPlan.name}?planId={planId}",
@@ -139,6 +141,25 @@ fun WorkoutApp(
                         planViewModel.addExercise(planId, name, sets, reps, description)
                     },
 
+                )
+            }
+            composable(
+                route = "${WorkoutScreen.ActiveWorkout.name}/{planId}",
+                arguments = listOf(navArgument("planId") { type = NavType.IntType })
+            ) { backStackEntry ->
+                val planId = backStackEntry.arguments?.getInt("planId") ?: -1
+
+                val workoutViewModel: WorkoutViewModel = viewModel()
+                val uiState by workoutViewModel.uiState.collectAsStateWithLifecycle()
+
+                LaunchedEffect(planId) {
+                    workoutViewModel.startWorkout(planId)
+                }
+
+                ActiveWorkoutScreen(
+                    uiState = uiState,
+                    onCompleteSet = { workoutViewModel.completeSet() },
+                    onDone = { navController.navigateUp() }
                 )
             }
         }

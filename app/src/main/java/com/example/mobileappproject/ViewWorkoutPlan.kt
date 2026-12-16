@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Card
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -33,6 +34,7 @@ fun PlanListScreen(
     onPlanClicked: (Int) -> Unit,
     onAddClicked: () -> Unit,
     onDeleteClicked: (WorkoutPlan) -> Unit,
+    onStartClicked: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -57,7 +59,9 @@ fun PlanListScreen(
                 PlanCard(
                     plan = plan,
                     onClick = { onPlanClicked(plan.id) },
-                    onDeleteClicked = { onDeleteClicked(plan) }
+                    onDeleteClicked = { onDeleteClicked(plan) },
+                    onStartClicked = { onStartClicked(plan.id) },
+
                 )
             }
         }
@@ -69,6 +73,7 @@ fun PlanCard(
     plan: WorkoutPlan,
     onClick: () -> Unit,
     onDeleteClicked: () -> Unit,
+    onStartClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -92,6 +97,12 @@ fun PlanCard(
                     contentDescription = stringResource(R.string.delete_plan)
                 )
             }
+            IconButton(onClick = onStartClicked) {
+                Icon(
+                    imageVector = Icons.Filled.PlayArrow,
+                    contentDescription = stringResource(R.string.start_workout)
+                )
+            }
         }
     }
 }
@@ -108,7 +119,8 @@ fun PlanListScreenPreview() {
             ),
             onPlanClicked = {},
             onAddClicked = {},
-            onDeleteClicked = {}
+            onDeleteClicked = {},
+            onStartClicked = {}
         )
     }
 }
