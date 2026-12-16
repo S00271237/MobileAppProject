@@ -42,4 +42,7 @@
     <string name="progress_photo">Progress photo</string>
     <string name="delete_photo">Delete photo</string>
     <string name="progress_photos">Progress photos</string>
+    <string name="reminder_channel_name">Workout reminders</string>
+    <string name="reminder_title">Time to train</string>
+    <string name="reminder_text">You haven\'t logged a workout today.</string>
 </resources>

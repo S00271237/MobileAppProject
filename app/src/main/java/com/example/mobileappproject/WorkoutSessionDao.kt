@@ -14,4 +14,8 @@ interface WorkoutSessionDao{
 
     fun getAllSessions(): Flow<List<WorkoutSession>>
 
+
+    @Query("SELECT COUNT(*) FROM workout_sessions WHERE date >= :since")
+
+    suspend fun countSessionsSince(since: Long): Int
 }
