@@ -103,7 +103,7 @@ fun WorkoutApp(
                     onPlanClicked = {id -> navController.navigate("${WorkoutScreen.EditPlan.name}?planId=$id")},
                     onAddClicked = {navController.navigate(WorkoutScreen.EditPlan.name)},
                     onDeleteClicked = {plan -> planViewModel.deletePlan(plan)},
-                    onStartClicked = { id -> navController.navigate("${WorkoutScreen.ActiveWorkout.name}/$id") }   // ← add
+                    onStartClicked = { id -> navController.navigate("${WorkoutScreen.ActiveWorkout.name}/$id") }
 
                 )
             }
