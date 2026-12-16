@@ -186,7 +186,8 @@ fun WorkoutApp(
                 CameraScreen(
                     photos = photos,
                     onPhotoTaken = { bitmap -> photoViewModel.savePhoto(bitmap) },
-                    onDeletePhoto = { photo -> photoViewModel.deletePhoto(photo) }
+                    onDeletePhoto = { photo -> photoViewModel.deletePhoto(photo) },
+                    isWide = isWide,
                 )
             }
             composable(route = WorkoutScreen.Setting.name) {

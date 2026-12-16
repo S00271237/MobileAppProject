@@ -16,6 +16,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,6 +55,7 @@ fun CameraScreen(
     photos: List<ProgressPhoto>,
     onPhotoTaken: (Bitmap) -> Unit,
     onDeletePhoto: (ProgressPhoto) -> Unit,
+    isWide: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -91,10 +93,94 @@ fun CameraScreen(
         }
     }
 
+    val takePhoto = {
+        message = ""
+        camera.takePicture(
+            ContextCompat.getMainExecutor(context),
+            object : ImageCapture.OnImageCapturedCallback() {
+                override fun onCaptureSuccess(image: ImageProxy) {
+                    try {
+                        val bitmap = image.toBitmap()
+                        val matrix = Matrix().apply {
+                            postRotate(image.imageInfo.rotationDegrees.toFloat())
+                        }
+                        val rotated = Bitmap.createBitmap(
+                            bitmap, 0, 0,
+                            bitmap.width, bitmap.height,
+                            matrix, true
+                        )
+                        onPhotoTaken(rotated)
+                        message = context.getString(R.string.photo_saved)
+                    } finally {
+                        image.close()
+                    }
+                }
+
+                override fun onError(exception: ImageCaptureException) {
+                    message = context.getString(R.string.photo_failed)
+                }
+            }
+        )
+    }
+
+    if (isWide) {
+        Row(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            CameraPanel(
+                allowed = allowed,
+                message = message,
+                camera = camera,
+                onAllowClicked = { permission.launch(Manifest.permission.CAMERA) },
+                onTakePhoto = takePhoto,
+                isWide = true,
+                modifier = Modifier.weight(1f)
+            )
+            PhotoGrid(
+                photos = photos,
+                onDeletePhoto = onDeletePhoto,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    } else {
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            CameraPanel(
+                allowed = allowed,
+                message = message,
+                camera = camera,
+                onAllowClicked = { permission.launch(Manifest.permission.CAMERA) },
+                onTakePhoto = takePhoto,
+                isWide = false
+            )
+            PhotoGrid(
+                photos = photos,
+                onDeletePhoto = onDeletePhoto,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+fun CameraPanel(
+    allowed: Boolean,
+    message: String,
+    camera: LifecycleCameraController,
+    onAllowClicked: () -> Unit,
+    onTakePhoto: () -> Unit,
+    isWide: Boolean,
+    modifier: Modifier = Modifier
+) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -103,15 +189,22 @@ fun CameraScreen(
                 text = stringResource(R.string.camera_permission_needed),
                 style = MaterialTheme.typography.bodyLarge
             )
-            Button(onClick = { permission.launch(Manifest.permission.CAMERA) }) {
+            Button(onClick = onAllowClicked) {
                 Text(stringResource(R.string.allow_camera))
             }
         } else {
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(300.dp)
-                    .clipToBounds()
+                modifier = if (isWide) {
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .clipToBounds()
+                } else {
+                    Modifier
+                        .fillMaxWidth()
+                        .height(300.dp)
+                        .clipToBounds()
+                }
             ) {
                 AndroidView(
                     factory = { ctx ->
@@ -125,35 +218,7 @@ fun CameraScreen(
             }
 
             Button(
-                onClick = {
-                    message = ""
-                    camera.takePicture(
-                        ContextCompat.getMainExecutor(context),
-                        object : ImageCapture.OnImageCapturedCallback() {
-                            override fun onCaptureSuccess(image: ImageProxy) {
-                                try {
-                                    val bitmap = image.toBitmap()
-                                    val matrix = Matrix().apply {
-                                        postRotate(image.imageInfo.rotationDegrees.toFloat())
-                                    }
-                                    val rotated = Bitmap.createBitmap(
-                                        bitmap, 0, 0,
-                                        bitmap.width, bitmap.height,
-                                        matrix, true
-                                    )
-                                    onPhotoTaken(rotated)
-                                    message = context.getString(R.string.photo_saved)
-                                } finally {
-                                    image.close()
-                                }
-                            }
-
-                            override fun onError(exception: ImageCaptureException) {
-                                message = context.getString(R.string.photo_failed)
-                            }
-                        }
-                    )
-                },
+                onClick = onTakePhoto,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(R.string.take_photo))
@@ -166,13 +231,23 @@ fun CameraScreen(
                 style = MaterialTheme.typography.bodyMedium
             )
         }
+    }
+}
 
+@Composable
+fun PhotoGrid(
+    photos: List<ProgressPhoto>,
+    onDeletePhoto: (ProgressPhoto) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
         Text(
             text = stringResource(R.string.past_photos),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.fillMaxWidth()
+            style = MaterialTheme.typography.titleMedium
         )
-
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
             modifier = Modifier.weight(1f),
@@ -188,7 +263,6 @@ fun CameraScreen(
         }
     }
 }
-
 @Composable
 fun PhotoTile(
     photo: ProgressPhoto,
