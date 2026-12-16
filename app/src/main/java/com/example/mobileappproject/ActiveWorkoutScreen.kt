@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +25,8 @@ fun ActiveWorkoutScreen(
     uiState: WorkoutUiState,
     onCompleteSet: () -> Unit,
     onDone: () -> Unit,
+    onStartRest: () -> Unit,
+    onSkipRest: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -88,6 +92,23 @@ fun ActiveWorkoutScreen(
                 ) {
                     Text(stringResource(R.string.complete_set))
                 }
+
+                if (uiState.restSecondsLeft > 0) {
+                    Text(
+                        text = stringResource(R.string.rest_seconds, uiState.restSecondsLeft),
+                        style = MaterialTheme.typography.displaySmall
+                    )
+                    TextButton(onClick = onSkipRest) {
+                        Text(stringResource(R.string.skip_rest))
+                    }
+                } else {
+                    OutlinedButton(
+                        onClick = onStartRest,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.start_rest))
+                    }
+                }
             }
         }
     }
@@ -106,7 +127,9 @@ fun ActiveWorkoutScreenPreview() {
                 currentSet = 2
             ),
             onCompleteSet = {},
-            onDone = {}
+            onDone = {},
+            onStartRest = {},
+            onSkipRest = {}
         )
     }
 }

@@ -3,6 +3,8 @@ package com.example.mobileappproject
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,6 +25,8 @@ class WorkoutViewModel(
 
     private var planId = -1
     private var startTime = 0L
+
+    private var restJob: Job? = null
 
     fun startWorkout(id: Int) {
         if (planId == id) return
@@ -48,6 +52,22 @@ class WorkoutViewModel(
             }
             else -> finishWorkout()
         }
+    }
+
+    fun startRest(seconds: Int = 60) {
+        if (_uiState.value.restSecondsLeft > 0) return
+        restJob = viewModelScope.launch {
+            for (s in seconds downTo 1) {
+                _uiState.update { it.copy(restSecondsLeft = s) }
+                delay(1000)
+            }
+            _uiState.update { it.copy(restSecondsLeft = 0) }
+        }
+    }
+
+    fun skipRest() {
+        restJob?.cancel()
+        _uiState.update { it.copy(restSecondsLeft = 0) }
     }
 
     private fun finishWorkout() {

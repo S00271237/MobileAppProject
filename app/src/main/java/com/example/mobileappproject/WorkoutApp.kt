@@ -159,7 +159,9 @@ fun WorkoutApp(
                 ActiveWorkoutScreen(
                     uiState = uiState,
                     onCompleteSet = { workoutViewModel.completeSet() },
-                    onDone = { navController.navigateUp() }
+                    onDone = { navController.navigateUp() },
+                    onStartRest = { workoutViewModel.startRest() },
+                    onSkipRest = { workoutViewModel.skipRest() },
                 )
             }
         }

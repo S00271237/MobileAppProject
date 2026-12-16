@@ -26,4 +26,7 @@
     <string name="no_exercises">This plan has no exercises yet. Add some from the plan list.</string>
     <string name="complete_set">Complete set</string>
     <string name="start_workout">Start Workout</string>
+    <string name="rest_seconds">Rest: %1$d s</string>
+    <string name="skip_rest">Skip rest</string>
+    <string name="start_rest">Start rest</string>
 </resources>
