@@ -27,6 +27,7 @@ fun HomeScreen(
     onSeePlansClicked: () -> Unit,
     onEditPlanClicked: () -> Unit,
     onBeginWorkoutClicked: () -> Unit,
+    onPhotosClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -49,6 +50,11 @@ fun HomeScreen(
         ) {
             Text(stringResource(R.string.begin_workout))
         }
+        Button(
+            onClick = onPhotosClicked
+        ) {
+            Text(stringResource(R.string.progress_photos))
+        }
     }
 }
 
@@ -59,7 +65,8 @@ fun HomeScreenPreview() {
         HomeScreen(
             onSeePlansClicked = {},
             onEditPlanClicked = {},
-            onBeginWorkoutClicked = {}
+            onBeginWorkoutClicked = {},
+            onPhotosClicked = {}
         )
     }
 }

@@ -29,4 +29,17 @@
     <string name="rest_seconds">Rest: %1$d s</string>
     <string name="skip_rest">Skip rest</string>
     <string name="start_rest">Start rest</string>
+    <string name="sensor_hint">Shake your phone to start a rest. The screen darkens in low light.</string>
+    <string name="light_reading">Light: %1$.0f lux</string>
+    <string name="camera_permission_needed">Camera access is needed to take progress photos.</string>
+    <string name="allow_camera">Allow camera</string>
+    <string name="camera_permission_denied">Camera permission denied</string>
+    <string name="camera_unavailable">Camera unavailable</string>
+    <string name="take_photo">Take photo</string>
+    <string name="photo_saved">Photo saved</string>
+    <string name="photo_failed">Photo capture failed</string>
+    <string name="past_photos">Past photos</string>
+    <string name="progress_photo">Progress photo</string>
+    <string name="delete_photo">Delete photo</string>
+    <string name="progress_photos">Progress photos</string>
 </resources>

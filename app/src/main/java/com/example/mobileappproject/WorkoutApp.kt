@@ -1,6 +1,7 @@
 package com.example.mobileappproject
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -9,13 +10,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -27,6 +31,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
 
 
 enum class WorkoutScreen(@StringRes val title: Int) {
@@ -94,7 +99,9 @@ fun WorkoutApp(
                 HomeScreen(
                     onSeePlansClicked = { navController.navigate(WorkoutScreen.PlanList.name) },
                     onEditPlanClicked = { navController.navigate(WorkoutScreen.EditPlan.name) },
-                    onBeginWorkoutClicked = { navController.navigate(WorkoutScreen.PlanList.name) }                )
+                    onBeginWorkoutClicked = { navController.navigate(WorkoutScreen.PlanList.name) },
+                    onPhotosClicked = { navController.navigate(WorkoutScreen.Camera.name) }
+                )
             }
             composable(route = WorkoutScreen.PlanList.name) {
                 val plans by planViewModel.plans.collectAsStateWithLifecycle()
@@ -152,16 +159,40 @@ fun WorkoutApp(
                 val workoutViewModel: WorkoutViewModel = viewModel()
                 val uiState by workoutViewModel.uiState.collectAsStateWithLifecycle()
 
+                var lightLevel by remember { mutableStateOf(-1f) }
+
+                WorkoutSensors(
+                    onShake = { workoutViewModel.startRest() },
+                    onLightChanged = { lux -> lightLevel = lux }
+                )
+
+                val isDim = lightLevel in 0f..10f
+
                 LaunchedEffect(planId) {
                     workoutViewModel.startWorkout(planId)
                 }
 
-                ActiveWorkoutScreen(
-                    uiState = uiState,
-                    onCompleteSet = { workoutViewModel.completeSet() },
-                    onDone = { navController.navigateUp() },
-                    onStartRest = { workoutViewModel.startRest() },
-                    onSkipRest = { workoutViewModel.skipRest() },
+                MobileAppProjectTheme(darkTheme = isDim) {
+                    Surface(modifier = Modifier.fillMaxSize()) {
+                        ActiveWorkoutScreen(
+                            uiState = uiState,
+                            lightLevel = lightLevel,
+                            onCompleteSet = { workoutViewModel.completeSet() },
+                            onDone = { navController.navigateUp() },
+                            onStartRest = { workoutViewModel.startRest() },
+                            onSkipRest = { workoutViewModel.skipRest() }
+                        )
+                    }
+                }
+            }
+            composable(route = WorkoutScreen.Camera.name) {
+                val photoViewModel: PhotoViewModel = viewModel()
+                val photos by photoViewModel.photos.collectAsStateWithLifecycle()
+
+                CameraScreen(
+                    photos = photos,
+                    onPhotoTaken = { bitmap -> photoViewModel.savePhoto(bitmap) },
+                    onDeletePhoto = { photo -> photoViewModel.deletePhoto(photo) }
                 )
             }
         }
