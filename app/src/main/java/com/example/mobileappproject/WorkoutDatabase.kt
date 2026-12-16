@@ -12,8 +12,10 @@ import androidx.room.RoomDatabase
         WorkoutPlan::class,
         Exercise::class,
         WorkoutSession::class,
-        ProgressPhoto::class],
-    version = 2,
+        ProgressPhoto::class,
+        AppSettings::class,],
+
+    version = 3,
     exportSchema = false
 )
 
@@ -23,6 +25,8 @@ abstract class WorkoutDatabase : RoomDatabase() {
     abstract fun exerciseDao(): ExerciseDao
     abstract fun workoutSessionDao(): WorkoutSessionDao
     abstract fun progressPhotoDao(): ProgressPhotoDao
+
+    abstract fun settingsDao(): SettingsDao
 
     //New Database Instance
 
@@ -41,7 +45,7 @@ abstract class WorkoutDatabase : RoomDatabase() {
                     WorkoutDatabase::class.java,
                     //Db name
                     "workout_database"
-                ).build()
+                ).fallbackToDestructiveMigration(dropAllTables = true).build()
                 INSTANCE = instance
                 instance
             }

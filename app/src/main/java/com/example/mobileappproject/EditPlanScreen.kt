@@ -3,6 +3,7 @@ package com.example.mobileappproject
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -43,30 +44,96 @@ fun EditPlanScreen(
     isExistingPlan: Boolean = false,
     onDeleteExercise: (Exercise) -> Unit = {},
     onAddExercise: (name: String, sets: Int, reps: Int, description: String) -> Unit = { _, _, _, _ -> },
+    isWide: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable(initialName) { mutableStateOf(initialName) }
-
     var showDialog by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        OutlinedTextField(
-            value = name,
-            onValueChange = { name = it },
-            label = { Text("Plan name") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+    if (isWide) {
+        Row(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                PlanNameField(name = name, onNameChange = { name = it })
+                Spacer(modifier = Modifier.weight(1f))
+                SaveCancelRow(onSave = { onSave(name) }, onCancel = onCancel)
+            }
+            ExercisesSection(
+                exercises = exercises,
+                isExistingPlan = isExistingPlan,
+                onDeleteExercise = onDeleteExercise,
+                onAddClicked = { showDialog = true },
+                modifier = Modifier.weight(1f)
+            )
+        }
+    } else {
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            PlanNameField(name = name, onNameChange = { name = it })
+            ExercisesSection(
+                exercises = exercises,
+                isExistingPlan = isExistingPlan,
+                onDeleteExercise = onDeleteExercise,
+                onAddClicked = { showDialog = true },
+                modifier = Modifier.weight(1f)
+            )
+            SaveCancelRow(onSave = { onSave(name) }, onCancel = onCancel)
+        }
+    }
+
+    if (showDialog) {
+        AddExerciseDialog(
+            onDismiss = { showDialog = false },
+            onConfirm = { exName, sets, reps, description ->
+                onAddExercise(exName, sets, reps, description)
+                showDialog = false
+            }
         )
+    }
+}
+
+@Composable
+fun PlanNameField(
+    name: String,
+    onNameChange: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    OutlinedTextField(
+        value = name,
+        onValueChange = onNameChange,
+        label = { Text(stringResource(R.string.plan_list)) },
+        singleLine = true,
+        modifier = modifier.fillMaxWidth()
+    )
+}
+
+@Composable
+fun ExercisesSection(
+    exercises: List<Exercise>,
+    isExistingPlan: Boolean,
+    onDeleteExercise: (Exercise) -> Unit,
+    onAddClicked: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
         Text(
             text = stringResource(R.string.exercises),
             style = MaterialTheme.typography.titleMedium
         )
-
         if (isExistingPlan) {
             LazyColumn(
                 modifier = Modifier.weight(1f),
@@ -80,7 +147,7 @@ fun EditPlanScreen(
                 }
             }
             OutlinedButton(
-                onClick = { showDialog = true },
+                onClick = onAddClicked,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(R.string.add_exercise))
@@ -88,37 +155,34 @@ fun EditPlanScreen(
         } else {
             Text(
                 text = stringResource(R.string.save_plan_first),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.weight(1f)
+                style = MaterialTheme.typography.bodyMedium
             )
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            OutlinedButton(
-                onClick = onCancel,
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(stringResource(R.string.cancel))
-            }
-            Button(
-                onClick = { onSave(name) },
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(stringResource(R.string.save))
-            }
-        }
     }
+}
 
-    if (showDialog) {
-        AddExerciseDialog(
-            onDismiss = { showDialog = false },
-            onConfirm = { exName, sets, reps, description ->
-                onAddExercise(exName, sets, reps, description)
-                showDialog = false
-            }
-        )
+@Composable
+fun SaveCancelRow(
+    onSave: () -> Unit,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        OutlinedButton(
+            onClick = onCancel,
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(stringResource(R.string.cancel))
+        }
+        Button(
+            onClick = onSave,
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(stringResource(R.string.save))
+        }
     }
 }
 

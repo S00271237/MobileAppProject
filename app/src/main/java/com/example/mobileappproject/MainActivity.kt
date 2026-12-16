@@ -9,10 +9,17 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
@@ -21,10 +28,13 @@ import java.util.concurrent.TimeUnit
 class MainActivity : ComponentActivity() {
     private val planViewModel: PlanViewModel by viewModels()
 
+    private val settingsViewModel: SettingsViewModel by viewModels()
+
     private val notificationPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { }
 
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -33,8 +43,38 @@ class MainActivity : ComponentActivity() {
         scheduleReminder()
 
         setContent {
-            MobileAppProjectTheme {
-                WorkoutApp(planViewModel = planViewModel)
+            val windowSize = calculateWindowSizeClass(this)
+            val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
+            var lightLevel by remember { mutableStateOf(-1f) }
+            var autoDark by remember { mutableStateOf(false) }
+
+            if (themeMode == "auto") {
+                LightSensor(
+                    onLightChanged = { lux ->
+                        lightLevel = lux
+                        if (lux < 10f) {
+                            autoDark = true
+                        } else if (lux > 30f) {
+                            autoDark = false
+                        }
+                    }
+                )
+            }
+
+            val darkTheme = when (themeMode) {
+                "light" -> false
+                "dark" -> true
+                "auto" -> autoDark
+                else -> isSystemInDarkTheme()
+            }
+
+            MobileAppProjectTheme(darkTheme = darkTheme) {
+                WorkoutApp(
+                    planViewModel = planViewModel,
+                    settingsViewModel = settingsViewModel,
+                    lightLevel = lightLevel,
+                    windowWidth = windowSize.widthSizeClass
+                )
             }
         }
     }
@@ -62,6 +102,5 @@ class MainActivity : ComponentActivity() {
             ExistingPeriodicWorkPolicy.KEEP,
             request
         )
-        WorkManager.getInstance(this).enqueue(OneTimeWorkRequestBuilder<ReminderWorker>().build())
     }
 }

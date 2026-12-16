@@ -24,7 +24,6 @@ import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
 fun ActiveWorkoutScreen(
     uiState: WorkoutUiState,
     onCompleteSet: () -> Unit,
-    lightLevel: Float,
     onDone: () -> Unit,
     onStartRest: () -> Unit,
     onSkipRest: () -> Unit,
@@ -116,13 +115,6 @@ fun ActiveWorkoutScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                if (lightLevel >= 0f) {
-                    Text(
-                        text = stringResource(R.string.light_reading, lightLevel),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
             }
         }
     }
@@ -144,7 +136,6 @@ fun ActiveWorkoutScreenPreview() {
             onDone = {},
             onStartRest = {},
             onSkipRest = {},
-            lightLevel = 120f
         )
     }
 }

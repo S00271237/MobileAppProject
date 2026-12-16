@@ -20,7 +20,6 @@ class ReminderWorker(
     params: WorkerParameters
 ) : CoroutineWorker(context, params) {
 
-    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     override suspend fun doWork(): Result {
         return try {
             val startOfToday = Calendar.getInstance().apply {
@@ -39,7 +38,8 @@ class ReminderWorker(
             }
 
             Result.success()
-        } catch (e: Exception) {
+        } catch (exception: Exception) {
+            Log.e("ReminderWorker", "Reminder check failed", exception)
             Result.failure()
         }
     }
@@ -48,7 +48,6 @@ class ReminderWorker(
 private const val CHANNEL_ID = "workout_reminder_channel"
 private const val NOTIFICATION_ID = 1
 
-@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 fun showReminder(context: Context) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         val channel = NotificationChannel(
