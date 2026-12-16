@@ -47,6 +47,8 @@ fun EditPlanScreen(
 ) {
     var name by rememberSaveable(initialName) { mutableStateOf(initialName) }
 
+    var showDialog by rememberSaveable { mutableStateOf(false) }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -55,7 +57,7 @@ fun EditPlanScreen(
     ) {
         OutlinedTextField(
             value = name,
-            onValueChange = {name = it},
+            onValueChange = { name = it },
             label = { Text("Plan name") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
@@ -76,6 +78,12 @@ fun EditPlanScreen(
                         onDeleteClicked = { onDeleteExercise(exercise) }
                     )
                 }
+            }
+            OutlinedButton(
+                onClick = { showDialog = true },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.add_exercise))
             }
         } else {
             Text(
@@ -101,6 +109,16 @@ fun EditPlanScreen(
                 Text(stringResource(R.string.save))
             }
         }
+    }
+
+    if (showDialog) {
+        AddExerciseDialog(
+            onDismiss = { showDialog = false },
+            onConfirm = { exName, sets, reps, description ->
+                onAddExercise(exName, sets, reps, description)
+                showDialog = false
+            }
+        )
     }
 }
 

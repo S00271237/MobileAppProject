@@ -135,6 +135,9 @@ fun WorkoutApp(
                     exercises = exercises,
                     isExistingPlan = planId != -1,
                     onDeleteExercise = { exercise -> planViewModel.deleteExercise(exercise) },
+                    onAddExercise = { name, sets, reps, description ->
+                        planViewModel.addExercise(planId, name, sets, reps, description)
+                    },
 
                 )
             }
