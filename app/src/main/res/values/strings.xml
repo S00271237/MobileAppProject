@@ -21,4 +21,9 @@
     <string name="reps">Reps</string>
     <string name="notes_optional">Notes (optional)</string>
     <string name="add">Add</string>
+    <string name="workout_complete">Workout complete!</string>
+    <string name="done">Done</string>
+    <string name="no_exercises">This plan has no exercises yet. Add some from the plan list.</string>
+    <string name="complete_set">Complete set</string>
+    <string name="start_workout">Start Workout</string>
 </resources>

@@ -1,0 +1,11 @@
+package com.example.mobileappproject
+
+data class WorkoutUiState(
+    val exercises: List<Exercise> = emptyList(),
+    val exerciseIndex: Int = 0,
+    val currentSet: Int = 1,
+    val isFinished: Boolean = false
+) {
+    val currentExercise: Exercise?
+        get() = exercises.getOrNull(exerciseIndex)
+}
