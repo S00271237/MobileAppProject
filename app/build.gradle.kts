@@ -7,7 +7,9 @@ plugins {
 android {
     namespace = "com.example.mobileappproject"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
@@ -46,7 +48,9 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.junit.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.ui.test.junit4)
     testImplementation(libs.junit)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.material.icons.core)
