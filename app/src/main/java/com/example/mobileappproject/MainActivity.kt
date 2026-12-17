@@ -22,7 +22,11 @@ import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.example.mobileappproject.sensors.LightSensor
+import com.example.mobileappproject.ui.plans.PlanViewModel
+import com.example.mobileappproject.ui.settings.SettingsViewModel
 import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
+import com.example.mobileappproject.workers.ReminderWorker
 import java.util.concurrent.TimeUnit
 
 class MainActivity : ComponentActivity() {

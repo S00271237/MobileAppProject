@@ -1,4 +1,6 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.ui.workout
+
+import com.example.mobileappproject.data.Exercise
 
 data class WorkoutUiState(
     val exercises: List<Exercise> = emptyList(),

@@ -31,6 +31,18 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
+import com.example.mobileappproject.sensors.WorkoutSensors
+import com.example.mobileappproject.ui.camera.CameraScreen
+import com.example.mobileappproject.ui.camera.PhotoViewModel
+import com.example.mobileappproject.ui.home.HomeScreen
+import com.example.mobileappproject.ui.plans.EditPlanScreen
+import com.example.mobileappproject.ui.plans.PlanListScreen
+import com.example.mobileappproject.ui.plans.PlanViewModel
+import com.example.mobileappproject.ui.settings.SettingsScreen
+import com.example.mobileappproject.ui.settings.SettingsViewModel
+import com.example.mobileappproject.ui.workout.ActiveWorkoutScreen
+import com.example.mobileappproject.ui.workout.WorkoutViewModel
+import com.example.mobileappproject.workers.ReminderWorker
 
 enum class WorkoutScreen(@StringRes val title: Int) {
     Home(title = R.string.home_title),
@@ -110,9 +122,9 @@ fun WorkoutApp(
                 val plans by planViewModel.plans.collectAsStateWithLifecycle()
                 PlanListScreen(
                     plans = plans,
-                    onPlanClicked = {id -> navController.navigate("${WorkoutScreen.EditPlan.name}?planId=$id")},
-                    onAddClicked = {navController.navigate(WorkoutScreen.EditPlan.name)},
-                    onDeleteClicked = {plan -> planViewModel.deletePlan(plan)},
+                    onPlanClicked = { id -> navController.navigate("${WorkoutScreen.EditPlan.name}?planId=$id") },
+                    onAddClicked = { navController.navigate(WorkoutScreen.EditPlan.name) },
+                    onDeleteClicked = { plan -> planViewModel.deletePlan(plan) },
                     onStartClicked = { id -> navController.navigate("${WorkoutScreen.ActiveWorkout.name}/$id") }
 
                 )
@@ -152,7 +164,7 @@ fun WorkoutApp(
                     },
                     isWide = isWide,
 
-                )
+                    )
             }
             composable(
                 route = "${WorkoutScreen.ActiveWorkout.name}/{planId}",

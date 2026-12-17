@@ -1,4 +1,4 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.workers
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -7,12 +7,13 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
-import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.example.mobileappproject.R
+import com.example.mobileappproject.data.WorkoutDatabase
 import java.util.Calendar
 
 class ReminderWorker(

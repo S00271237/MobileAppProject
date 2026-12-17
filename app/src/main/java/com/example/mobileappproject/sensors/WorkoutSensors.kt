@@ -1,4 +1,4 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.sensors
 
 import android.content.Context
 import android.hardware.Sensor

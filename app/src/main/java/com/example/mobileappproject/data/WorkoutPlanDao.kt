@@ -1,4 +1,4 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.data
 
 
 import androidx.room.Dao

@@ -1,11 +1,11 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.ui.plans
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mobileappproject.WorkoutDatabase
-import com.example.mobileappproject.WorkoutPlan
-import com.example.mobileappproject.WorkoutPlanDao
+import com.example.mobileappproject.data.WorkoutDatabase
+import com.example.mobileappproject.data.WorkoutPlan
+import com.example.mobileappproject.data.Exercise
 import kotlinx.coroutines.flow.Flow
 
 import kotlinx.coroutines.launch

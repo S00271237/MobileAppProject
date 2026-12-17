@@ -1,4 +1,4 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.ui.workout
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.mobileappproject.R
+import com.example.mobileappproject.data.Exercise
 import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
 
 
@@ -127,7 +129,14 @@ fun ActiveWorkoutScreenPreview() {
         ActiveWorkoutScreen(
             uiState = WorkoutUiState(
                 exercises = listOf(
-                    Exercise(id = 1, planId = 1, name = "Bench press", sets = 4, reps = 8, description = "Pause at the bottom"),
+                    Exercise(
+                        id = 1,
+                        planId = 1,
+                        name = "Bench press",
+                        sets = 4,
+                        reps = 8,
+                        description = "Pause at the bottom"
+                    ),
                     Exercise(id = 2, planId = 1, name = "Shoulder press", sets = 3, reps = 10)
                 ),
                 currentSet = 2

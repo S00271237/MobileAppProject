@@ -1,5 +1,7 @@
 package com.example.mobileappproject
 
+import com.example.mobileappproject.data.Exercise
+import com.example.mobileappproject.ui.workout.WorkoutUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

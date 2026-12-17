@@ -1,8 +1,10 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.ui.workout
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.mobileappproject.data.WorkoutDatabase
+import com.example.mobileappproject.data.WorkoutSession
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow

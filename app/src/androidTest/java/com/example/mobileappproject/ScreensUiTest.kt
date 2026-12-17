@@ -7,7 +7,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.mobileappproject.data.Exercise
+import com.example.mobileappproject.ui.plans.EditPlanScreen
 import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
+import com.example.mobileappproject.ui.workout.ActiveWorkoutScreen
+import com.example.mobileappproject.ui.workout.WorkoutUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule

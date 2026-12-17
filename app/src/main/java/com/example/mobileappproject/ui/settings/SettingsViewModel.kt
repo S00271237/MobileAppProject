@@ -1,8 +1,10 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.ui.settings
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.mobileappproject.data.AppSettings
+import com.example.mobileappproject.data.WorkoutDatabase
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map

@@ -1,9 +1,11 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.ui.camera
 
 import android.app.Application
 import android.graphics.Bitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.mobileappproject.data.ProgressPhoto
+import com.example.mobileappproject.data.WorkoutDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

@@ -1,4 +1,4 @@
-package com.example.mobileappproject
+package com.example.mobileappproject.ui.plans
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +33,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.mobileappproject.R
+import com.example.mobileappproject.data.Exercise
 import com.example.mobileappproject.ui.theme.MobileAppProjectTheme
 
 @Composable
