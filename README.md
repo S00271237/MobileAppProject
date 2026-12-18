@@ -1,0 +1,1 @@
+Clickable prototype link: https://design.penpot.app/?screen=viewer&file-id=abd6e11f-0a53-80b6-8009-1cd964c2d6ca&page-id=abd6e11f-0a53-80b6-8009-1cd964c2d6cb&section=interactions&frame-id=31d319a3-885d-807a-8009-1cd9de936b38&index=6&share-id=881a5d04-cbd1-4169-81ae-f941f45500fa
